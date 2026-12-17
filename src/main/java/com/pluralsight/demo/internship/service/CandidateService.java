@@ -26,6 +26,12 @@ public class CandidateService {
                 .orElseThrow(() -> new RuntimeException("Candidate not found with id: " + id));
     }
 
+    public List<Candidate> getCandidateByName(String name) {
+        return candidateRepository.findAll().stream()
+                .filter(candidate -> candidate.getName().toLowerCase().contains(name))
+                .collect(Collectors.toList());
+    }
+
     public List<Candidate> getCandidatesByFieldOfStudy(String fieldOfStudy) {
         return candidateRepository.findAll().stream()
                 .filter(c -> c.getFieldOfStudy().equalsIgnoreCase(fieldOfStudy))

@@ -34,8 +34,20 @@ public class CandidateController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Candidate> getCandidateById(@PathVariable Long id) {
-        Candidate candidate = candidateService.getCandidateById(id);
-        return ResponseEntity.ok(candidate);
+        Candidate candidateById = candidateService.getCandidateById(id);
+        return ResponseEntity.ok(candidateById);
+    }
+
+    @GetMapping("/search/name/{name}")
+    public ResponseEntity<Candidate> getCandidateByName(@PathVariable String name) {
+        List<Candidate> candidateByName;
+        if (name != null) {
+            candidateByName = candidateService.getCandidateByName(name);
+        } else {
+            candidateByName = candidateService.getAllCandidates();
+        }
+
+        return ResponseEntity.ok(candidateByName);
     }
 
     @PostMapping
