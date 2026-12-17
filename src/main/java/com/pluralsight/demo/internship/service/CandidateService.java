@@ -32,6 +32,12 @@ public class CandidateService {
                 .collect(Collectors.toList());
     }
 
+    public List<Candidate> getCandidateByEmail(String email) {
+        return candidateRepository.findAll().stream()
+                .filter(candidate -> candidate.getEmail().toLowerCase().contains(email.toLowerCase()))
+                .collect(Collectors.toList());
+    }
+
     public List<Candidate> getCandidatesByFieldOfStudy(String fieldOfStudy) {
         return candidateRepository.findAll().stream()
                 .filter(c -> c.getFieldOfStudy().equalsIgnoreCase(fieldOfStudy))

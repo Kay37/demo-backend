@@ -40,14 +40,14 @@ public class CandidateController {
 
     @GetMapping("/search/name/{name}")
     public ResponseEntity<List<Candidate>> getCandidatesByName(@PathVariable String name) {
-        List<Candidate> candidateByName;
-        if (name != null) {
-            candidateByName = candidateService.getCandidateByName(name);
-        } else {
-            candidateByName = candidateService.getAllCandidates();
-        }
-
+        List<Candidate> candidateByName = candidateService.getCandidateByName(name);
         return ResponseEntity.ok(candidateByName);
+    }
+
+    @GetMapping("/search/email/{email}")
+    public ResponseEntity<List<Candidate>> getCandidatesByEmail(@PathVariable String email) {
+        List<Candidate> candidateByEmail = candidateService.getCandidateByEmail(email);
+        return ResponseEntity.ok(candidateByEmail);
     }
 
     @PostMapping
