@@ -28,7 +28,7 @@ public class CandidateService {
 
     public List<Candidate> getCandidateByName(String name) {
         return candidateRepository.findAll().stream()
-                .filter(candidate -> candidate.getName().toLowerCase().contains(name))
+                .filter(candidate -> candidate.getName().toLowerCase().contains(name.toLowerCase()))
                 .collect(Collectors.toList());
     }
 
